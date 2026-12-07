@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Details - PlanBoard</title>
+    <meta name="description" content="View and edit task details, assignees, deadlines, and team comments." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/board.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <span class="brand-mark">PB</span>
+          <span>PlanBoard</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+          <a href="/projects.html" class="nav-link active" data-nav="projects">My Projects</a>
+          <a href="/projects.html?tab=my-tasks" class="nav-link" data-nav="my-tasks">My Tasks</a>
+          <a href="/calendar.html" class="nav-link" data-nav="calendar">Calendar</a>
+          <a href="/notifications.html" class="nav-link" data-nav="notifications">
+            <span>Notifications</span>
+            <span id="sidebar-notif-badge" class="nav-badge hidden">0</span>
+          </a>
+          <a href="/profile.html" class="nav-link" data-nav="profile">Profile</a>
+          <a href="/profile.html?tab=settings" class="nav-link" data-nav="settings">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <img id="sidebar-avatar-img" class="avatar hidden" alt="Profile avatar" />
+            <span id="sidebar-avatar-initials" class="avatar">U</span>
+            <div class="sidebar-user-meta">
+              <div id="sidebar-user-name" class="sidebar-user-name">Loading...</div>
+              <div id="sidebar-user-handle" class="sidebar-user-handle">@user</div>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="nav-link text-danger">Logout</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+            <h1 class="topbar-title">Task Details</h1>
+          </div>
+          <div class="topbar-actions">
+            <a id="back-to-board-link" href="/projects.html" class="btn btn-secondary btn-sm">Back to Board</a>
+            <button type="button" id="delete-task-btn" class="btn btn-danger btn-sm hidden">Delete Task</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div id="task-detail-alert" class="alert hidden"></div>
+
+          <div class="task-details-layout">
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Task Information</h2>
+                <span id="task-project-badge" class="badge badge-accent">Project</span>
+              </div>
+              <form id="task-detail-form">
+                <div class="form-group">
+                  <label for="detail-title" class="form-label">Title</label>
+                  <input id="detail-title" type="text" class="form-control" required maxlength="200" />
+                </div>
+                <div class="form-group">
+                  <label for="detail-description" class="form-label">Description</label>
+                  <textarea id="detail-description" class="form-control" rows="5" maxlength="4000"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="detail-status" class="form-label">Status</label>
+                    <select id="detail-status" class="form-control">
+                      <option value="todo">To Do</option>
+                      <option value="in_progress">In Progress</option>
+                      <option value="done">Done</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="detail-priority" class="form-label">Priority</label>
+                    <select id="detail-priority" class="form-control">
+                      <option value="low">Low</option>
+                      <option value="medium">Medium</option>
+                      <option value="high">High</option>
+                      <option value="urgent">Urgent</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="detail-assignee" class="form-label">Assigned Member</label>
+                  <select id="detail-assignee" class="form-control">
+                    <option value="">Unassigned</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="detail-start-date" class="form-label">Start Date</label>
+                    <input id="detail-start-date" type="date" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="detail-due-date" class="form-label">Due Date</label>
+                    <input id="detail-due-date" type="date" class="form-control" />
+                  </div>
+                </div>
+                <div id="detail-meta-info" class="text-muted" style="font-size:0.8125rem;margin-bottom:16px;"></div>
+                <button type="submit" id="save-task-btn" class="btn btn-primary">Save Task Updates</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Comments (<span id="comments-count">0</span>)</h2>
+              </div>
+              <div id="comments-list" class="comments-list"></div>
+              <form id="comment-form">
+                <div class="form-group">
+                  <label for="comment-input" class="form-label">Add a Comment</label>
+                  <textarea id="comment-input" class="form-control" rows="3" required maxlength="2000" placeholder="Share an update or ask a teammate..."></textarea>
+                </div>
+                <button type="submit" id="post-comment-btn" class="btn btn-primary btn-sm">Post Comment</button>
+              </form>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width:400px;">
+        <div class="modal-header">
+          <h3 id="confirm-modal-title" class="modal-title">Confirm Action</h3>
+          <button type="button" class="modal-close" data-close-modal="confirm-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-modal-message" style="margin-bottom:0;"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancel</button>
+          <button type="button" id="confirm-modal-ok" class="btn btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/tasks.js"></script>
+  </body>
+</html>

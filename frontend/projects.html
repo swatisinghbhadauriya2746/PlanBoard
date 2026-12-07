@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects &amp; Tasks - PlanBoard</title>
+    <meta name="description" content="Manage your group projects, invitations, and tasks assigned to you." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <span class="brand-mark">PB</span>
+          <span>PlanBoard</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+          <a href="/projects.html" class="nav-link active" data-nav="projects">My Projects</a>
+          <a href="/projects.html?tab=my-tasks" class="nav-link" data-nav="my-tasks">My Tasks</a>
+          <a href="/calendar.html" class="nav-link" data-nav="calendar">Calendar</a>
+          <a href="/notifications.html" class="nav-link" data-nav="notifications">
+            <span>Notifications</span>
+            <span id="sidebar-notif-badge" class="nav-badge hidden">0</span>
+          </a>
+          <a href="/profile.html" class="nav-link" data-nav="profile">Profile</a>
+          <a href="/profile.html?tab=settings" class="nav-link" data-nav="settings">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <img id="sidebar-avatar-img" class="avatar hidden" alt="Profile avatar" />
+            <span id="sidebar-avatar-initials" class="avatar">U</span>
+            <div class="sidebar-user-meta">
+              <div id="sidebar-user-name" class="sidebar-user-name">Loading...</div>
+              <div id="sidebar-user-handle" class="sidebar-user-handle">@user</div>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="nav-link text-danger">Logout</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+            <h1 id="page-heading" class="topbar-title">My Projects</h1>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="new-project-btn" class="btn btn-primary btn-sm">+ New Project</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div class="tabs-bar">
+            <button type="button" id="tab-projects-btn" class="tab-btn active">My Projects</button>
+            <button type="button" id="tab-my-tasks-btn" class="tab-btn">Tasks Assigned to Me</button>
+          </div>
+
+          <div id="projects-alert" class="alert hidden"></div>
+
+          <!-- Projects View -->
+          <section id="projects-view">
+            <div id="projects-invites-card" class="card hidden" style="margin-bottom:18px;">
+              <div class="card-header">
+                <h3 class="card-title">Pending Invitations</h3>
+              </div>
+              <div id="projects-invites-list"></div>
+            </div>
+
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input id="project-search-input" type="search" class="form-control" placeholder="Search projects..." />
+                <select id="project-status-filter" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="projects-grid" class="projects-grid"></div>
+          </section>
+
+          <!-- My Tasks View -->
+          <section id="my-tasks-view" class="hidden">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <select id="mytask-status-filter" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="todo">To Do</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+                <select id="mytask-priority-filter" class="form-control">
+                  <option value="">All Priorities</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Task</th>
+                      <th>Project</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Due Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="my-tasks-tbody"></tbody>
+                </table>
+              </div>
+              <div id="my-tasks-empty" class="empty-state hidden">No tasks assigned to you yet.</div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create / Edit Project Modal -->
+    <div id="project-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="project-modal-title" class="modal-title">Create New Project</h3>
+          <button type="button" class="modal-close" data-close-modal="project-modal">&times;</button>
+        </div>
+        <form id="project-form">
+          <div class="modal-body">
+            <div id="project-modal-error" class="alert alert-error hidden"></div>
+            <input type="hidden" id="edit-project-id" />
+            <div class="form-group">
+              <label for="proj-name" class="form-label">Project Name</label>
+              <input id="proj-name" type="text" class="form-control" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-group">
+              <label for="proj-desc" class="form-label">Description</label>
+              <textarea id="proj-desc" class="form-control" maxlength="2000"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="proj-start" class="form-label">Start Date</label>
+                <input id="proj-start" type="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="proj-deadline" class="form-label">Deadline</label>
+                <input id="proj-deadline" type="date" class="form-control" />
+              </div>
+            </div>
+            <div id="proj-status-group" class="form-group hidden">
+              <label for="proj-status" class="form-label">Status</label>
+              <select id="proj-status" class="form-control">
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="project-modal">Cancel</button>
+            <button type="submit" id="project-submit-btn" class="btn btn-primary">Save Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width:400px;">
+        <div class="modal-header">
+          <h3 id="confirm-modal-title" class="modal-title">Confirm Action</h3>
+          <button type="button" class="modal-close" data-close-modal="confirm-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-modal-message" style="margin-bottom:0;"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancel</button>
+          <button type="button" id="confirm-modal-ok" class="btn btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/projects.js"></script>
+  </body>
+</html>

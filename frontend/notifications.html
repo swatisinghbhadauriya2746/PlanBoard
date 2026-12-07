@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications - PlanBoard</title>
+    <meta name="description" content="View project invitations, task assignments, comments, and deadline alerts." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <span class="brand-mark">PB</span>
+          <span>PlanBoard</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+          <a href="/projects.html" class="nav-link" data-nav="projects">My Projects</a>
+          <a href="/projects.html?tab=my-tasks" class="nav-link" data-nav="my-tasks">My Tasks</a>
+          <a href="/calendar.html" class="nav-link" data-nav="calendar">Calendar</a>
+          <a href="/notifications.html" class="nav-link active" data-nav="notifications">
+            <span>Notifications</span>
+            <span id="sidebar-notif-badge" class="nav-badge hidden">0</span>
+          </a>
+          <a href="/profile.html" class="nav-link" data-nav="profile">Profile</a>
+          <a href="/profile.html?tab=settings" class="nav-link" data-nav="settings">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <img id="sidebar-avatar-img" class="avatar hidden" alt="Profile avatar" />
+            <span id="sidebar-avatar-initials" class="avatar">U</span>
+            <div class="sidebar-user-meta">
+              <div id="sidebar-user-name" class="sidebar-user-name">Loading...</div>
+              <div id="sidebar-user-handle" class="sidebar-user-handle">@user</div>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="nav-link text-danger">Logout</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+            <h1 class="topbar-title">Notifications</h1>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="mark-all-read-btn" class="btn btn-secondary btn-sm">Mark All as Read</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div id="notifications-alert" class="alert hidden"></div>
+
+          <section id="notif-invites-card" class="card hidden" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h3 class="card-title">Pending Project Invitations</h3>
+            </div>
+            <div id="notif-invites-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Notifications (<span id="unread-total">0</span> unread)</h3>
+              <select id="notif-filter-select" class="form-control" style="width:auto;">
+                <option value="all">All</option>
+                <option value="unread">Unread Only</option>
+              </select>
+            </div>
+            <div id="notifications-list"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/notifications.js"></script>
+  </body>
+</html>

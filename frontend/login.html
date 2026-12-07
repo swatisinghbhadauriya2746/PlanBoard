@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In - PlanBoard</title>
+    <meta name="description" content="Sign in to your PlanBoard collaborative project workspace." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <a href="/index.html" class="brand-mark">PB</a>
+          <h1>Sign in to PlanBoard</h1>
+          <p>Enter your email and password to open your workspace.</p>
+        </div>
+
+        <div id="auth-alert" class="alert hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email or Username</label>
+            <input id="login-email" type="text" class="form-control" required autocomplete="username" placeholder="you@example.com or username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <input id="login-password" type="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+          <div class="auth-links-row">
+            <span></span>
+            <button type="button" id="show-forgot-btn" class="btn btn-ghost btn-sm" style="border:none;padding:6px 8px;margin:-6px -8px;">Forgot password?</button>
+          </div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">Log In</button>
+        </form>
+
+        <form id="forgot-form" class="hidden" novalidate>
+          <div class="form-group">
+            <label for="forgot-email" class="form-label">Registered Email</label>
+            <input id="forgot-email" type="email" class="form-control" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="forgot-username" class="form-label">Registered Username</label>
+            <input id="forgot-username" type="text" class="form-control" required placeholder="your_username" />
+            <div class="form-hint">Verify your email and username to reset your password directly here.</div>
+          </div>
+          <button type="submit" id="forgot-submit-btn" class="btn btn-primary" style="width:100%;margin-bottom:8px;">Verify &amp; Continue</button>
+          <button type="button" id="back-to-login-btn" class="btn btn-secondary" style="width:100%;">Back to Log In</button>
+        </form>
+
+        <form id="reset-form" class="hidden" novalidate>
+          <div class="form-group">
+            <label for="reset-password" class="form-label">New Password</label>
+            <input id="reset-password" type="password" class="form-control" required minlength="6" placeholder="At least 6 characters" />
+          </div>
+          <div class="form-group">
+            <label for="reset-confirm" class="form-label">Confirm New Password</label>
+            <input id="reset-confirm" type="password" class="form-control" required minlength="6" placeholder="Re-enter new password" />
+          </div>
+          <button type="submit" id="reset-submit-btn" class="btn btn-primary" style="width:100%;margin-bottom:8px;">Update Password</button>
+          <button type="button" id="cancel-reset-btn" class="btn btn-secondary" style="width:100%;">Cancel</button>
+        </form>
+
+        <div class="auth-footer">
+          Need an account? <a href="/signup.html">Create one here</a>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

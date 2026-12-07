@@ -1,0 +1,8 @@
+{
+  "name": "Remix PlanBoard",
+  "description": "Collaborative project management web application with Kanban boards, task assignments, comments, real-time updates, and notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

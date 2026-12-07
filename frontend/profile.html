@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile &amp; Settings - PlanBoard</title>
+    <meta name="description" content="Manage your PlanBoard profile, avatar photo, and account password." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <span class="brand-mark">PB</span>
+          <span>PlanBoard</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+          <a href="/projects.html" class="nav-link" data-nav="projects">My Projects</a>
+          <a href="/projects.html?tab=my-tasks" class="nav-link" data-nav="my-tasks">My Tasks</a>
+          <a href="/calendar.html" class="nav-link" data-nav="calendar">Calendar</a>
+          <a href="/notifications.html" class="nav-link" data-nav="notifications">
+            <span>Notifications</span>
+            <span id="sidebar-notif-badge" class="nav-badge hidden">0</span>
+          </a>
+          <a href="/profile.html" class="nav-link active" data-nav="profile">Profile</a>
+          <a href="/profile.html?tab=settings" class="nav-link" data-nav="settings">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <img id="sidebar-avatar-img" class="avatar hidden" alt="Profile avatar" />
+            <span id="sidebar-avatar-initials" class="avatar">U</span>
+            <div class="sidebar-user-meta">
+              <div id="sidebar-user-name" class="sidebar-user-name">Loading...</div>
+              <div id="sidebar-user-handle" class="sidebar-user-handle">@user</div>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="nav-link text-danger">Logout</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+            <h1 class="topbar-title">Profile &amp; Settings</h1>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div id="profile-alert" class="alert hidden"></div>
+
+          <div class="profile-layout">
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Profile Information</h2>
+              </div>
+
+              <div class="avatar-upload-row">
+                <img id="profile-avatar-img" class="avatar avatar-lg hidden" alt="Profile photo" />
+                <span id="profile-avatar-initials" class="avatar avatar-lg">U</span>
+                <div>
+                  <label for="avatar-file-input" class="btn btn-secondary btn-sm" style="cursor:pointer;">Upload Profile Photo</label>
+                  <input id="avatar-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                  <div class="form-hint">PNG, JPG, WebP, or GIF up to 2 MB.</div>
+                </div>
+              </div>
+
+              <form id="profile-form" novalidate>
+                <div class="form-group">
+                  <label for="profile-fullname" class="form-label">Full Name</label>
+                  <input id="profile-fullname" type="text" class="form-control" required maxlength="100" aria-describedby="profile-fullname-error" />
+                  <div id="profile-fullname-error" class="form-hint text-danger hidden" role="alert" aria-live="polite"></div>
+                </div>
+                <div class="form-group">
+                  <label for="profile-username" class="form-label">Username</label>
+                  <input id="profile-username" type="text" class="form-control" required minlength="3" maxlength="30" />
+                </div>
+                <div class="form-group">
+                  <label for="profile-email" class="form-label">Email Address</label>
+                  <input id="profile-email" type="email" class="form-control" disabled />
+                </div>
+                <button type="submit" id="save-profile-btn" class="btn btn-primary">Save Profile</button>
+              </form>
+            </section>
+
+            <section id="settings-section" class="card">
+              <div class="card-header">
+                <h2 class="card-title">Security Settings</h2>
+              </div>
+              <form id="password-form">
+                <div class="form-group">
+                  <label for="current-password" class="form-label">Current Password</label>
+                  <input id="current-password" type="password" class="form-control" required autocomplete="current-password" />
+                </div>
+                <div class="form-group">
+                  <label for="new-password" class="form-label">New Password</label>
+                  <input id="new-password" type="password" class="form-control" required minlength="6" autocomplete="new-password" />
+                </div>
+                <div class="form-group">
+                  <label for="confirm-new-password" class="form-label">Confirm New Password</label>
+                  <input id="confirm-new-password" type="password" class="form-control" required minlength="6" autocomplete="new-password" />
+                </div>
+                <button type="submit" id="update-password-btn" class="btn btn-primary">Update Password</button>
+              </form>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/profile.js"></script>
+  </body>
+</html>

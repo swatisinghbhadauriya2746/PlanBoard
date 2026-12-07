@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlanBoard - Collaborative Project Management</title>
+    <meta name="description" content="Collaborative project management web application with Kanban boards, task assignments, comments, real-time updates, and notifications." />
+    <meta property="og:title" content="PlanBoard - Collaborative Project Management" />
+    <meta property="og:description" content="Organize group projects, assign tasks, collaborate on Kanban boards, and track deadlines in real time." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="auth-page">
+    <header class="landing-header">
+      <div class="landing-header-inner">
+        <a href="/index.html" class="landing-brand">
+          <span class="brand-mark">PB</span>
+          <span>PlanBoard</span>
+        </a>
+        <div class="landing-cta-group">
+          <a href="/login.html" class="btn btn-secondary">Log In</a>
+          <a href="/signup.html" class="btn btn-primary">Create Account</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing-hero">
+        <div>
+          <h1>Organize group projects and track tasks together.</h1>
+          <p>
+            PlanBoard helps student teams and project groups plan milestones, manage Kanban boards,
+            assign responsibilities, discuss tasks in real time, and stay ahead of deadlines.
+          </p>
+          <div class="landing-cta-group">
+            <a href="/signup.html" class="btn btn-primary">Get Started Free</a>
+            <a href="/login.html" class="btn btn-secondary">Sign In to Workspace</a>
+          </div>
+        </div>
+        <div class="landing-preview-card">
+          <div class="card-header">
+            <h2 class="card-title">Sample Project Workflow</h2>
+            <span class="badge badge-accent">Live Sync</span>
+          </div>
+          <div class="list-item">
+            <div class="list-item-main">
+              <span class="list-item-title">1. Create Group Projects &amp; Invite Team</span>
+              <span class="list-item-sub">Assign Owner, Admin, or Member roles with invitation approval.</span>
+            </div>
+            <span class="badge badge-blue">Team</span>
+          </div>
+          <div class="list-item">
+            <div class="list-item-main">
+              <span class="list-item-title">2. Drag &amp; Drop Kanban Columns</span>
+              <span class="list-item-sub">Move tasks across To Do, In Progress, and Done with instant updates.</span>
+            </div>
+            <span class="badge badge-warning">Board</span>
+          </div>
+          <div class="list-item">
+            <div class="list-item-main">
+              <span class="list-item-title">3. Comment, Notify &amp; Track Deadlines</span>
+              <span class="list-item-sub">Discuss tasks directly inside cards and monitor due dates on the calendar.</span>
+            </div>
+            <span class="badge badge-success">Done</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-features">
+        <article class="feature-card">
+          <h3>Kanban Boards</h3>
+          <p>Organize tasks into To Do, In Progress, and Done columns with drag-and-drop and priority tags.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Team Collaboration</h3>
+          <p>Invite registered teammates by username or email, manage roles, and comment directly on tasks.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Real-Time Updates</h3>
+          <p>Board changes, new comments, and notifications sync automatically across connected teammates.</p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module">
+      import { apiRequest } from '/js/api.js';
+      import { initInteractiveFeedback } from '/js/ui.js';
+
+      initInteractiveFeedback();
+
+      (async () => {
+        try {
+          const data = await apiRequest('/api/auth/me', { skipAuthRedirect: true });
+          if (data?.user) {
+            window.location.replace('/dashboard.html');
+          }
+        } catch {
+          // Not logged in
+        }
+      })();
+    </script>
+  </body>
+</html>

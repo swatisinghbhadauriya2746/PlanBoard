@@ -1,0 +1,22 @@
+{
+  "name": "planboard-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express + Socket.IO backend for PlanBoard collaborative project management tool",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "lint": "node -e \"console.log('Use root npm run lint or node --check')\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "multer": "^1.4.5-lts.2",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,26 @@
+# PlanBoard deployment for Render.
+# IMPORTANT: This configuration uses a paid Starter web service because
+# Render Free web services cannot attach persistent disks. The 1 GB disk
+# preserves the SQLite database and avatar uploads across restarts/deploys.
+services:
+  - type: web
+    name: planboard
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: planboard-persistent-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SQLITE_DB_PATH
+        value: /var/data/planboard.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads/avatars
+      - key: SESSION_SECRET
+        generateValue: true

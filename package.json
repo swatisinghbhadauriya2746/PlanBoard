@@ -1,0 +1,25 @@
+{
+  "name": "planboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PlanBoard collaborative project management application",
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "scripts": {
+    "dev": "node --watch backend/src/server.js",
+    "start": "node backend/src/server.js",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "multer": "^1.4.5-lts.2",
+    "socket.io": "^4.8.1"
+  }
+}

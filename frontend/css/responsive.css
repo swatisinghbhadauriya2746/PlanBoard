@@ -1,0 +1,270 @@
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .board-columns {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding-top: 32px;
+  }
+
+  .landing-features {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid,
+  .task-details-layout,
+  .profile-layout,
+  .calendar-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  .btn {
+    min-height: 44px;
+    padding: 9px 15px;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+    padding: 7px 12px;
+  }
+
+  .nav-link {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .tab-btn {
+    min-height: 44px;
+  }
+
+  .mobile-menu-btn,
+  .modal-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .task-card-actions .btn-sm {
+    min-height: 34px;
+    min-width: 42px;
+    padding: 5px 10px;
+  }
+
+  .task-quick-move {
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: 0.8125rem;
+  }
+
+  .toolbar-filters label {
+    min-height: 44px;
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 180ms var(--ease-snappy);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
+
+  .main-area {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-height);
+    padding: 8px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar-left {
+    flex: 1 1 auto;
+  }
+
+  .topbar-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .page-content {
+    padding: 16px 14px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .form-control {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board-columns {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+  }
+
+  .kanban-column {
+    min-height: 220px;
+  }
+
+  .board-header-top > div:last-child {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-filters {
+    width: 100%;
+  }
+
+  .toolbar-filters .form-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .calendar-cell {
+    min-height: 70px;
+    padding: 4px;
+  }
+
+  .calendar-weekday {
+    font-size: 0.7rem;
+    padding: 6px 2px;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .modal-card {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-header {
+    padding: 12px 16px;
+  }
+
+  .landing-header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .landing-hero {
+    padding: 28px 16px 24px;
+  }
+
+  .landing-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .landing-features {
+    padding: 12px 16px 36px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+
+  .avatar-upload-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .invite-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .invite-actions {
+    width: 100%;
+  }
+
+  .invite-actions .btn {
+    flex: 1;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .topbar-actions .btn {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+  }
+
+  .modal-footer .btn {
+    flex: 1;
+  }
+}

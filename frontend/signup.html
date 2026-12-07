@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - PlanBoard</title>
+    <meta name="description" content="Create a new PlanBoard account to collaborate on group projects." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <a href="/index.html" class="brand-mark">PB</a>
+          <h1>Create your account</h1>
+          <p>Register to create projects, invite teammates, and manage tasks.</p>
+        </div>
+
+        <div id="auth-alert" class="alert hidden"></div>
+
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="signup-fullname" class="form-label">Full Name</label>
+            <input id="signup-fullname" type="text" class="form-control" required maxlength="100" placeholder="Aarav Sharma" aria-describedby="signup-fullname-error" />
+            <div id="signup-fullname-error" class="form-hint text-danger hidden" role="alert" aria-live="polite"></div>
+          </div>
+          <div class="form-group">
+            <label for="signup-username" class="form-label">Username</label>
+            <input id="signup-username" type="text" class="form-control" required minlength="3" maxlength="30" placeholder="aarav_sharma" />
+            <div class="form-hint">3–30 characters, letters, numbers, and underscores only.</div>
+          </div>
+          <div class="form-group">
+            <label for="signup-email" class="form-label">Email Address</label>
+            <input id="signup-email" type="email" class="form-control" required autocomplete="email" placeholder="aarav@college.edu" />
+          </div>
+          <div class="form-group">
+            <label for="signup-password" class="form-label">Password</label>
+            <input id="signup-password" type="password" class="form-control" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters" />
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm" class="form-label">Confirm Password</label>
+            <input id="signup-confirm" type="password" class="form-control" required minlength="6" autocomplete="new-password" placeholder="Re-enter password" />
+          </div>
+          <button type="submit" id="signup-submit-btn" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="/login.html">Log in</a>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

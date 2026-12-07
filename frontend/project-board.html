@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Board - PlanBoard</title>
+    <meta name="description" content="Trello-style Kanban board with drag-and-drop tasks and real-time team updates." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+    <link rel="stylesheet" href="/css/board.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <span class="brand-mark">PB</span>
+          <span>PlanBoard</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+          <a href="/projects.html" class="nav-link active" data-nav="projects">My Projects</a>
+          <a href="/projects.html?tab=my-tasks" class="nav-link" data-nav="my-tasks">My Tasks</a>
+          <a href="/calendar.html" class="nav-link" data-nav="calendar">Calendar</a>
+          <a href="/notifications.html" class="nav-link" data-nav="notifications">
+            <span>Notifications</span>
+            <span id="sidebar-notif-badge" class="nav-badge hidden">0</span>
+          </a>
+          <a href="/profile.html" class="nav-link" data-nav="profile">Profile</a>
+          <a href="/profile.html?tab=settings" class="nav-link" data-nav="settings">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <img id="sidebar-avatar-img" class="avatar hidden" alt="Profile avatar" />
+            <span id="sidebar-avatar-initials" class="avatar">U</span>
+            <div class="sidebar-user-meta">
+              <div id="sidebar-user-name" class="sidebar-user-name">Loading...</div>
+              <div id="sidebar-user-handle" class="sidebar-user-handle">@user</div>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="nav-link text-danger">Logout</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+            <h1 id="board-topbar-title" class="topbar-title">Project Board</h1>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="open-members-btn" class="btn btn-secondary btn-sm">Team (<span id="member-count-label">0</span>)</button>
+            <button type="button" id="edit-project-btn" class="btn btn-secondary btn-sm hidden">Edit Project</button>
+            <button type="button" id="add-task-btn" class="btn btn-primary btn-sm">+ Add Task</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <div id="board-alert" class="alert hidden"></div>
+
+          <section class="board-header-card">
+            <div class="board-header-top">
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                  <h2 id="project-title" style="margin:0;font-size:1.25rem;">Loading project...</h2>
+                  <span id="project-status-badge" class="badge badge-neutral">active</span>
+                  <span id="my-role-badge" class="badge badge-accent">member</span>
+                </div>
+                <p id="project-description" class="text-secondary" style="margin-bottom:8px;font-size:0.9rem;"></p>
+                <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:0.8125rem;" class="text-muted">
+                  <span id="project-dates-label"></span>
+                  <span id="project-progress-label"></span>
+                </div>
+              </div>
+              <div style="min-width:180px;">
+                <div class="progress-track" style="margin-bottom:4px;">
+                  <div id="project-progress-bar" class="progress-fill" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="toolbar">
+            <div class="toolbar-filters">
+              <input id="task-search-input" type="search" class="form-control" placeholder="Search tasks..." />
+              <select id="task-priority-filter" class="form-control">
+                <option value="">All Priorities</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <select id="task-assignee-filter" class="form-control">
+                <option value="">All Assignees</option>
+                <option value="me">Assigned to Me</option>
+                <option value="unassigned">Unassigned</option>
+              </select>
+              <select id="task-sort-select" class="form-control">
+                <option value="position">Board Order</option>
+                <option value="due_date">Due Date</option>
+                <option value="created_at">Newest First</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="board-columns" aria-label="Kanban Columns">
+            <div class="kanban-column" data-status="todo">
+              <div class="kanban-col-header">
+                <div class="kanban-col-title">
+                  <span>To Do</span>
+                  <span id="count-todo" class="badge badge-neutral">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm quick-add-col" data-status="todo">+ Add</button>
+              </div>
+              <div id="col-todo" class="kanban-task-list" data-status="todo"></div>
+            </div>
+
+            <div class="kanban-column" data-status="in_progress">
+              <div class="kanban-col-header">
+                <div class="kanban-col-title">
+                  <span>In Progress</span>
+                  <span id="count-in_progress" class="badge badge-blue">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm quick-add-col" data-status="in_progress">+ Add</button>
+              </div>
+              <div id="col-in_progress" class="kanban-task-list" data-status="in_progress"></div>
+            </div>
+
+            <div class="kanban-column" data-status="done">
+              <div class="kanban-col-header">
+                <div class="kanban-col-title">
+                  <span>Done</span>
+                  <span id="count-done" class="badge badge-success">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm quick-add-col" data-status="done">+ Add</button>
+              </div>
+              <div id="col-done" class="kanban-task-list" data-status="done"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create/Edit Task Modal -->
+    <div id="task-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="task-modal-title" class="modal-title">Create Task</h3>
+          <button type="button" class="modal-close" data-close-modal="task-modal">&times;</button>
+        </div>
+        <form id="task-form">
+          <div class="modal-body">
+            <div id="task-modal-error" class="alert alert-error hidden"></div>
+            <input type="hidden" id="task-edit-id" />
+            <div class="form-group">
+              <label for="task-title" class="form-label">Task Title</label>
+              <input id="task-title" type="text" class="form-control" required maxlength="200" placeholder="e.g. Design database ER diagram" />
+            </div>
+            <div class="form-group">
+              <label for="task-description" class="form-label">Description</label>
+              <textarea id="task-description" class="form-control" maxlength="4000" placeholder="Task instructions and acceptance criteria"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="task-status" class="form-label">Status</label>
+                <select id="task-status" class="form-control">
+                  <option value="todo">To Do</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="task-priority" class="form-label">Priority</label>
+                <select id="task-priority" class="form-control">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="task-assignee" class="form-label">Assign To</label>
+              <select id="task-assignee" class="form-control">
+                <option value="">Unassigned</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="task-start-date" class="form-label">Start Date</label>
+                <input id="task-start-date" type="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="task-due-date" class="form-label">Due Date</label>
+                <input id="task-due-date" type="date" class="form-control" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="task-modal">Cancel</button>
+            <button type="submit" id="task-submit-btn" class="btn btn-primary">Save Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Team Members & Invitations Modal -->
+    <div id="members-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="members-modal-title">
+      <div class="modal-card" style="max-width:580px;">
+        <div class="modal-header">
+          <h3 id="members-modal-title" class="modal-title">Project Team Members</h3>
+          <button type="button" class="modal-close" data-close-modal="members-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="members-alert" class="alert hidden"></div>
+
+          <div id="invite-member-box" class="hidden" style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border-color);">
+            <h4 style="font-size:0.9375rem;margin-bottom:10px;">Invite Team Member</h4>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:8px;">
+                <label for="invite-search-input" class="form-label">Search by Username or Email</label>
+                <input id="invite-search-input" type="text" class="form-control" placeholder="Type username or email..." autocomplete="off" />
+                <div id="invite-search-results" class="search-results-box hidden"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label for="invite-role-select" class="form-label">Role</label>
+                <select id="invite-role-select" class="form-control">
+                  <option value="member">Member</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" id="send-invite-btn" class="btn btn-primary btn-sm">Send Invitation</button>
+          </div>
+
+          <h4 style="font-size:0.9375rem;margin-bottom:8px;">Current Roster</h4>
+          <div id="members-list"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="members-modal">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Project Modal -->
+    <div id="edit-project-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Edit Project</h3>
+          <button type="button" class="modal-close" data-close-modal="edit-project-modal">&times;</button>
+        </div>
+        <form id="edit-project-form">
+          <div class="modal-body">
+            <div id="edit-project-error" class="alert alert-error hidden"></div>
+            <div class="form-group">
+              <label for="edit-proj-name" class="form-label">Project Name</label>
+              <input id="edit-proj-name" type="text" class="form-control" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-group">
+              <label for="edit-proj-desc" class="form-label">Description</label>
+              <textarea id="edit-proj-desc" class="form-control" maxlength="2000"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-proj-start" class="form-label">Start Date</label>
+                <input id="edit-proj-start" type="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="edit-proj-deadline" class="form-label">Deadline</label>
+                <input id="edit-proj-deadline" type="date" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="edit-proj-status" class="form-label">Status</label>
+              <select id="edit-proj-status" class="form-control">
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="edit-project-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width:400px;">
+        <div class="modal-header">
+          <h3 id="confirm-modal-title" class="modal-title">Confirm Action</h3>
+          <button type="button" class="modal-close" data-close-modal="confirm-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-modal-message" style="margin-bottom:0;"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancel</button>
+          <button type="button" id="confirm-modal-ok" class="btn btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/board.js"></script>
+  </body>
+</html>
